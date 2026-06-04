@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE Portfolio - Windows 95 Retro Desktop</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Retro-themed Windows 95 personal portfolio website of a third-year Computer Science and Engineering student. Explore interactive folders, widgets, and games.">
+  <meta name="keywords" content="Portfolio, Windows 95, Retro UI, Computer Science Student, CSE, Web Developer, Web Design">
+  <meta name="author" content="CSE Student">
+  <!-- Retro Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="https://unpkg.com/98.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/win95.css">
+  <link rel="stylesheet" href="css/widgets.css">
+  <!-- GSAP Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+  <!-- CRT Screen Scanline Overlay -->
+  <div class="crt-overlay"></div>
+
+  <!-- Startup Boot Screen -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-text">
+      <p>Starting MS-DOS...</p>
+      <p>HIMEM is testing extended memory... done.</p>
+      <p>C:\>LOADHIGH LSL.COM</p>
+      <p>C:\>LOADHIGH NE2000.COM</p>
+      <p>C:\>C:\WINDOWS\NET START</p>
+      <p>C:\>WIN</p>
+    </div>
+    <div class="boot-splash">
+      <div class="logo-container">
+        <div class="win95-logo-boot">
+          <div class="logo-flag">
+            <span class="red-quad"></span>
+            <span class="green-quad"></span>
+            <span class="blue-quad"></span>
+            <span class="yellow-quad"></span>
+          </div>
+          <h1 class="logo-title">Microsoft</h1>
+          <h2 class="logo-subtitle">Windows<span>95</span></h2>
+        </div>
+      </div>
+      <div class="boot-loader-container">
+        <div class="boot-loader-bar">
+          <div class="boot-loader-progress"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shutdown Screen -->
+  <div id="shutdown-screen" class="shutdown-screen hidden">
+    <div class="shutdown-content">
+      <h2>It is now safe to turn off your computer.</h2>
+      <p>Or click <a href="#" id="reboot-link">here</a> to restart.</p>
+    </div>
+  </div>
+
+  <!-- Desktop Wrapper -->
+  <div id="desktop" class="desktop-screen hidden">
+    
+    <!-- Desktop Icons Grid -->
+    <div id="desktop-grid" class="desktop-grid">
+      <!-- Generated dynamically by app.js -->
+    </div>
+
+    <!-- Right-Aligned Program Shortcuts Grid -->
+    <div id="shortcuts-grid" class="shortcuts-grid">
+      <!-- Generated dynamically by app.js -->
+    </div>
+
+    <!-- Right-Side Active Desktop Widgets Panel -->
+    <div id="active-desktop" class="active-desktop-panel">
+      <!-- Calendar & Organizer -->
+      <div class="window active-desktop-widget" style="margin-bottom: 12px; max-width: 180px;">
+        <div class="title-bar" style="padding: 2px 4px;">
+          <div class="title-bar-text" style="font-size: 8px;">Calendar &amp; Tasks</div>
+        </div>
+        <div class="window-body" style="padding: 8px;">
+          <div class="widget-date-time" id="widget-date" style="font-size: 8px; font-weight: bold;">THURSDAY, JUN 04</div>
+          <div class="widget-date-time" id="widget-time" style="font-size: 11px; color: var(--win-blue-dark); margin: 4px 0; font-weight: bold;">10:00 AM</div>
+          <div style="border-top: 1px solid #808080; padding-top: 4px; margin-top: 4px;">
+            <p style="font-weight: bold; margin-bottom: 4px; font-size: 8px;">TODAY'S PLAN:</p>
+            <ul class="widget-todo-list" style="list-style-type: square; padding-left: 10px; font-size: 8px; line-height: 12px; font-family: monospace;">
+              <li>Quantize LLaMA</li>
+              <li>CNN-ViT Review</li>
+              <li>Hackathon prep</li>
+              <li>Wobble folders</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Performance Resource Monitor -->
+      <div class="window active-desktop-widget" style="max-width: 180px;">
+        <div class="title-bar" style="padding: 2px 4px;">
+          <div class="title-bar-text" style="font-size: 8px;">Resource Monitor</div>
+        </div>
+        <div class="window-body" style="padding: 8px;">
+          <p style="font-size: 8px; font-weight: bold; margin-bottom: 4px;">CPU USAGE:</p>
+          <div class="progress-bar-container" style="margin-bottom: 8px; align-items: center;">
+            <div class="progress-track" id="cpu-track" style="height: 12px; flex-grow: 1;"></div>
+            <span id="cpu-pct" style="font-size: 8px; font-family: monospace; width: 32px; text-align: right; font-weight: bold;">24%</span>
+          </div>
+          <p style="font-size: 8px; font-weight: bold; margin-bottom: 4px;">RAM USAGE:</p>
+          <div class="progress-bar-container" style="align-items: center;">
+            <div class="progress-track" id="ram-track" style="height: 12px; flex-grow: 1;"></div>
+            <span id="ram-pct" style="font-size: 8px; font-family: monospace; width: 32px; text-align: right; font-weight: bold;">42%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Windows Layer -->
+    <div id="window-container"></div>
+
+    <!-- Clippy Agent -->
+    <div id="clippy" class="clippy hidden">
+      <div class="clippy-bubble">
+        <p id="clippy-speech">Hi there! Double-click a folder to check out my CSE portfolio!</p>
+        <button id="clippy-ok" class="win95-btn">OK</button>
+      </div>
+      <div class="clippy-body">
+        <div class="clippy-eyes">
+          <div class="clippy-eye"><div class="pupil"></div></div>
+          <div class="clippy-eye"><div class="pupil"></div></div>
+        </div>
+        <div class="clippy-eyebrows"></div>
+        <svg viewBox="0 0 40 80" class="clippy-wire">
+          <!-- Animated wire clip design -->
+          <path d="M 20,70 L 20,30 A 10,10 0 0,1 30,20 A 10,10 0 0,1 40,30 L 40,60 A 15,15 0 0,1 25,75 A 15,15 0 0,1 10,60 L 10,25 A 20,20 0 0,1 30,5 A 20,20 0 0,1 50,25 L 50,55" fill="none" stroke="#555" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Desktop Right-Click Context Menu -->
+    <div id="desktop-context-menu" class="context-menu hidden">
+      <div class="menu-item" id="menu-arrange-icons">Arrange Icons</div>
+      <div class="menu-item-separator"></div>
+      <div class="menu-item" id="menu-properties">Properties</div>
+    </div>
+
+    <!-- Taskbar -->
+    <footer class="taskbar">
+      <!-- Start Button & Start Menu -->
+      <div class="start-btn-container">
+        <button id="start-btn" class="start-btn win95-btn active-state-toggle">
+          <svg class="win-logo-small" viewBox="0 0 16 16">
+            <path d="M1,2.3 L7,1.5 L7,7.5 L1,7.5 Z" fill="#ff4d4d"/>
+            <path d="M8,1.3 L15,0.5 L15,7.5 L8,7.5 Z" fill="#4dff4d"/>
+            <path d="M1,8.5 L7,8.5 L7,14.5 L1,13.7 Z" fill="#4d4dff"/>
+            <path d="M8,8.5 L15,8.5 L15,15.5 L8,14.7 Z" fill="#ffff4d"/>
+          </svg>
+          <span>Start</span>
+        </button>
+
+        <!-- Start Menu -->
+        <div id="start-menu" class="start-menu hidden">
+          <div class="start-menu-sidebar">
+            <span class="sidebar-text">Windows<span>95</span></span>
+          </div>
+          <div class="start-menu-list">
+            <div class="menu-item has-submenu" id="menu-programs">
+              <span class="icon programs-icon">🗂️</span>
+              <span>Programs</span>
+              <span class="arrow">▶</span>
+              <!-- Programs Submenu -->
+              <div class="submenu hidden" id="programs-submenu">
+                <div class="menu-item" id="prog-minesweeper">
+                  <span class="icon">💣</span>
+                  <span>Minesweeper</span>
+                </div>
+                <div class="menu-item" id="prog-paint">
+                  <span class="icon">🎨</span>
+                  <span>MS Paint</span>
+                </div>
+                <div class="menu-item" id="prog-terminal">
+                  <span class="icon">💻</span>
+                  <span>MS-DOS Prompt</span>
+                </div>
+                <div class="menu-item" id="prog-winamp">
+                  <span class="icon">📻</span>
+                  <span>Winamp</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-item has-submenu" id="menu-documents">
+              <span class="icon documents-icon">📂</span>
+              <span>Documents</span>
+              <span class="arrow">▶</span>
+              <!-- Documents Submenu -->
+              <div class="submenu hidden" id="documents-submenu">
+                <!-- Generated dynamically by app.js from data folders -->
+              </div>
+            </div>
+
+            <div class="menu-item" id="menu-desktop-properties">
+              <span class="icon">⚙️</span>
+              <span>Settings</span>
+            </div>
+            
+            <div class="menu-item" id="menu-clippy-help">
+              <span class="icon">❔</span>
+              <span>Help</span>
+            </div>
+
+            <div class="menu-item" id="menu-run">
+              <span class="icon">🏃</span>
+              <span>Run...</span>
+            </div>
+            
+            <div class="menu-item-separator"></div>
+
+            <div class="menu-item" id="menu-shutdown">
+              <span class="icon">🔒</span>
+              <span>Shut Down...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Tasks Buttons Area -->
+      <div id="taskbar-tasks" class="taskbar-tasks"></div>
+
+      <!-- System Tray (Clock & Tray Icons) -->
+      <div class="system-tray">
+        <button class="tray-icon-btn" id="volume-control" title="Volume Control">🔊</button>
+        <span class="tray-separator"></span>
+        <span class="tray-icon" title="Connected to Internet">🌐</span>
+        <span class="tray-separator"></span>
+        <span id="system-clock" class="system-clock">12:00 PM</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Dialog Sound Synthesizer / Audio Context Permission Prompt -->
+  <div id="audio-consent-modal" class="win95-dialog hidden">
+    <div class="dialog-header">
+      <span>Welcome to Windows 95</span>
+      <button class="dialog-close-btn" id="audio-consent-close">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-message">
+        <span class="warning-icon">⚠️</span>
+        <p>Windows 95 requires your permission to enable system sounds and startup chimes. Would you like to enable audio?</p>
+      </div>
+      <div class="dialog-footer">
+        <button id="audio-consent-yes" class="win95-btn default-btn">Yes</button>
+        <button id="audio-consent-no" class="win95-btn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/window.js"></script>
+  <script src="js/widgets/terminal.js"></script>
+  <script src="js/widgets/paint.js"></script>
+  <script src="js/widgets/minesweeper.js"></script>
+  <script src="js/widgets/winamp.js"></script>
+  <script src="js/widgets/neko.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

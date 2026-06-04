@@ -1,0 +1,107 @@
+﻿Hero
+Anish Pathak
+Third-year CS undergraduate aspiring AI Engineer
+[CTA: View Projects]  [CTA: Download Resume]
+About Me
+Third-year Computer Science undergraduate at Vishwakarma University specializing in the design and deployment of high-performance, production-ready AI systems. I focus on architecting low-latency deep learning models for edge environments, utilizing PyTorch, quantisation (INT8/GGUF), and LoRA fine-tuning. I am currently seeking internships and full-time opportunities in AI Engineering, focusing on scalable and robust machine learning solutions.
+Skills
+* Languages: Python (primary), C, MySQL.
+* Frameworks & Libraries: PyTorch, TensorFlow, FastAPI, Streamlit, Scikit-learn, Hugging Face (Transformers, Hub, Spaces), CNN/ViT, YOLO, Gemini API, Mistral, LLaMA.
+* Tools & Ops: Git, GitHub, Weights & Biases (Experiment Tracking), VS Code, NumPy, Pandas.
+* Platforms: Ollama, Google Cloud Platform (GCP).
+Projects
+* AETHER - An Edge-Optimized Mixture-of-Experts (MoE) AI Agent (Sept 2025–Present)
+   * What it does: Architected and deployed a hardware-aware, local-first Mixture-of-Experts (MoE) AI agent running entirely offline on an 8GB VRAM edge device.
+   * Problem solved/Why built: Low-latency multi-tool orchestration on resource-constrained hardware budgets using quantization and autonomous skill generation.
+   * Tech stack used: Ollama, GGUF models, Qwen2.5, Unsloth, LoRA, Python, AST.
+   * [GitHub Link] | [Live Demo]
+* Citypulse - AI-Powered Road Safety Platform (August 2025–Present)
+   * What it does: A real-time road safety platform that detects vehicle collisions and potholes using computer vision.
+   * Problem solved/Why built: Reducing emergency dispatch delays via asynchronous video processing and fail-safe AI-powered medical guidance.
+   * Tech stack used: FastAPI, YOLOv8, Google Gemini 2.0 Flash Lite, Python.
+   * [GitHub Link] | [Live Demo]
+* SkillBridge - Syllabus-Driven Career Guidance Engine (January 2026–March 2026)
+   * What it does: A syllabus-driven career guidance engine that bridges the gap between university curricula and industry expectations.
+   * Problem solved/Why built: Automatically mapping coursework to industry skills and generating personalized career roadmaps using multi-interest signals.
+   * Tech stack used: Next.js 14, FastAPI, GCP Cloud Run, PyMuPDF, Gemini API.
+   * [GitHub Link] | [Live Demo]
+* Zero-Dependency Autoregressive Transformer in C (Feb 2026–March 2026)
+   * What it does: A 565K-parameter generative Transformer implemented entirely in pure C without external deep learning frameworks.
+   * Problem solved/Why built: Achieving bare-metal optimization and ultra-low generation initialization latency with a minimal memory footprint.
+   * Tech stack used: Pure C, Pointer Arithmetic, PyTorch (for compilation bridge).
+   * [GitHub Link] | [Live Demo]
+* Emotion Recognition via Hybrid CNN + Vision Transformer (Research) (Nov 2024–Aug 2025)
+   * What it does: A hybrid CNN-ViT architecture for facial emotion classification merging local inductive biases with global attention.
+   * Problem solved/Why built: Optimizing generalization and countering label noise for a compact model suitable for edge deployment.
+   * Tech stack used: MobileNetV3-Small, Vision Transformer, PyTorch, SWA, EMA.
+   * [GitHub Link] | [Live Demo]
+* ID Card Detection and Face Verification System
+   * What it does: An end-to-end biometrically-assured identity verification system combining card localization and facial verification.
+   * Problem solved/Why built: Resolving low-quality ID photos via attention-guided restoration to improve target facial verification consistency.
+   * Tech stack used: YOLOv11, MTCNN, ResNet-18 Siamese Network, CBAM, CUDA.
+   * [GitHub Link] | [Live Demo]
+* Mini Metro AI - Autonomous Subway Routing Agent
+   * What it does: An autonomous, real-time control agent designed to play the minimalist subway-building simulator Mini Metro entirely through computer vision and simulated human inputs.
+   * Problem solved/Why built: Automating game interactions without internal APIs; handling visual noise, occlusion, and low OS-level input latency; and determining optimal network routing across a non-planar graph.
+   * Tech stack used: Python, OpenCV, NumPy, PyAutoGUI, mss, pywin32, Adjacency Graph Formulation.
+   * [GitHub Link] | [Live Demo]
+* PainSense - Multimodal Edge-AI Pain Assessment (Digital Health)
+   * What it does: A multimodal, edge-native digital health platform for continuous, objective pain assessment in non-verbal or critically ill patients (e.g., ICU, neonatal).
+   * Problem solved/Why built: Resolving reliance on subjective patient reporting by fusing facial micro-expression analysis and physiological vitals using a HIPAA-compliant, privacy-first edge inference architecture.
+   * Tech stack used: Python, PyTorch, MediaPipe Face Mesh, FastAPI, SQLite, React + Vite, 1D CNN-GRU Neural Network.
+   * [GitHub Link] | [Live Demo]
+* NeuroFix - Execution-Verified Neural Code Repair System (Code Fixer 101)
+   * What it does: An execution-verified neural code repair system using a custom Transformer Encoder-Decoder to automatically detect and patch syntax, indentation, and type errors in Python code.
+   * Problem solved/Why built: Addressing the high latency and non-deterministic patches of commercial LLMs by creating a localized, efficient, and execution-verified model that guarantees compilation success via unit-test-based verification.
+   * Tech stack used: PyTorch, Custom Transformer Encoder-Decoder, Byte-Level BPE Tokenizer, AST (Abstract Syntax Tree).
+   * [GitHub Link] | [Live Demo]
+* Hostel Hub - Geospatial Housing Recommendation System
+   * What it does: A geospatial intelligence and housing recommendation system that ranks regional housing options relative to neighborhood infrastructure and evolving user preferences.
+   * Problem solved/Why built: Resolving the inefficiency of manual cross-referencing by coupling high-performance GIS operations with an interaction-driven machine learning ranking model to capture localized amenity density and geodesic distance.
+   * Tech stack used: FastAPI, PostgreSQL, PostGIS, GeoAlchemy2, React, TypeScript, Tailwind CSS, Scikit-Learn (Logistic Regression), OpenStreetMap (OSM) Overpass API.
+   * [GitHub Link] | [Live Demo]
+* Dependency-Free Neural Network in C (INT8 Quantized)
+   * What it does: A high-performance, dependency-free 3-layer Multilayer Perceptron (MLP) written in pure C for MNIST classification, using 8-bit integer quantization for embedded deployment.
+   * Problem solved/Why built: Overcoming memory and FPU limitations on edge hardware by implementing a bare-metal, statically allocated, pure integer inference system with a 75% reduction in storage size compared to FP32 weights.
+   * Tech stack used: Pure C, Python (for PTQ pipeline), int8_t/int32_t arithmetic, Static memory allocation.
+   * [GitHub Link] | [Live Demo]
+* Virtual Mouse - Camera-Based HCI System
+   * What it does: An intelligent, camera-based Human-Computer Interaction (HCI) system that translates hand gestures (pinch, hold, drag) into precise mouse cursor movements and events.
+   * Problem solved/Why built: Addressing ergonomic bottlenecks and accessibility barriers by implementing dynamic calibration, predictive jitter dampening, and a temporal confidence engine to prevent false-positive clicks and movement jitter.
+   * Tech stack used: Python, OpenCV, MediaPipe Hands, PyAutoGUI, Exponential Moving Average Filter, State Machine.
+   * [GitHub Link] | [Live Demo]
+* SIH PM Internship - AI Talent Matching Portal
+   * What it does: An AI-Powered Government Internship & Upskilling Portal that uses semantic profile alignment to match student resumes with government agency roles and recommend targeted upskilling roadmaps.
+   * Problem solved/Why built: Resolving high false negative rates from syntactic keyword matching and the lack of actionable feedback for candidates by using dense vector embedding comparison and an automated job-description parser.
+   * Tech stack used: React (v19/Vite/TailwindCSS v4), FastAPI, SentenceTransformers (all-MiniLM-L6-v2), Scikit-learn, NLTK, HuggingFace Transformers (DistilBERT), BeautifulSoup.
+   * [GitHub Link] | [Live Demo]
+Hackathons
+* Winner: GDG Techspirit 2026
+* Finalist: VIT Bhopal HealthHack 2026.
+* Participated: GenAI Chakra 4, QLoo LLM, TiDB AgentX 2025, SIH 2025 (national).
+Education
+* Vishwakarma University – B.Tech in Computer Science
+   * Degree: B.Tech in Computer Science
+   * CGPA: 8.95 (First Year)
+   * Expected Graduation: June 2028
+* Vidhyadham Science College – Higher Secondary Certificate (HSC)
+   * 2022 – 2024
+Achievements
+* Leadership: AI Lead – University Tech Club | Designs and delivers AI/ML workshops; mentors junior researchers.
+* Research: Solo-authored paper on CNN-ViT emotion classifier is currently under review. Co-authored two research papers.
+* Patents: Preparing patent submission for the end-to-end PainSense (Multimodal Edge-AI Pain Assessment).
+* Winner: GDG Techspirit 2026
+Open Source
+* GitHub Profile: 
+* https://github.com/Anishp-cell
+* Key Contributions: All major projects are hosted publicly. The Zero-Dependency Autoregressive Transformer in C is a notable solo contribution focused on bare-metal optimization.
+Blog / Articles
+* Submitted Papers:
+   * Emotion Recognition via Hybrid CNN + Vision Transformer (Solo Author).
+   * Real Time Hand Gesture Recognition for Healthcare using OpenCV and Media-Pipe (Submitted to Springer Nature).
+   * A Deep Learning-Based Emotion Detection System for Personalized Music Recommendation .
+Contact
+* Email: anishpathak778@gmail.com
+* LinkedIn: LinkedIn
+* GitHub: GitHub
+* Optional: Simple contact form integration

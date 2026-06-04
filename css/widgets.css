@@ -1,0 +1,406 @@
+/* Styling for retro sub-apps & widgets (Paint, Minesweeper, CLI Terminal, Winamp, Clippy) */
+
+/* 1. MS-DOS Command Prompt / Terminal */
+.terminal-window {
+  background-color: #000000 !important;
+  color: #c0c0c0 !important;
+  font-family: var(--win-font-mono) !important;
+  padding: 6px !important;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.terminal-history {
+  flex-grow: 1;
+  overflow-y: auto;
+  margin-bottom: 8px;
+  line-height: 18px;
+  font-size: 13px;
+  padding-right: 4px;
+}
+
+.terminal-line {
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.terminal-line.command-output {
+  color: #00ff00; /* Retro matrix green output for commands */
+}
+
+.terminal-line.error-output {
+  color: #ff3333; /* Red color for typos/errors */
+}
+
+.terminal-input-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.terminal-prompt {
+  color: #c0c0c0;
+}
+
+.terminal-input-box {
+  flex-grow: 1;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-family: var(--win-font-mono) !important;
+  font-size: 13px !important;
+  outline: none !important;
+  padding: 0 !important;
+}
+
+/* 2. MS Paint Widget */
+.paint-layout {
+  display: flex;
+  height: 100%;
+  gap: 6px;
+}
+
+.paint-toolbar {
+  width: 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 22px;
+  gap: 2px;
+  align-content: start;
+}
+
+.paint-tool-btn {
+  font-size: 12px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paint-canvas-container {
+  flex-grow: 1;
+  overflow: auto;
+  border-left: 2px solid var(--win-dark-shadow);
+  border-top: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-black);
+  background-color: var(--win-dark-shadow); /* Surrounding desk color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.paint-canvas {
+  background-color: #ffffff;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+  cursor: crosshair;
+}
+
+.paint-color-shelf {
+  height: 36px;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px;
+  background-color: var(--win-grey);
+}
+
+.paint-selected-preview {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--win-dark-shadow);
+  background-color: #000000;
+  position: relative;
+}
+
+.paint-colors-grid {
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: repeat(14, 18px);
+  grid-template-rows: 14px 14px;
+  gap: 2px;
+}
+
+.paint-color-swatch {
+  width: 100%;
+  height: 100%;
+  border-left: 1px solid var(--win-dark-shadow);
+  border-top: 1px solid var(--win-dark-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  cursor: pointer;
+}
+
+/* 3. Minesweeper Widget */
+.minesweeper-window {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 6px;
+  background-color: var(--win-grey);
+  margin: 0 auto;
+}
+
+.minesweeper-header {
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+  margin-bottom: 6px;
+}
+
+.minesweeper-counter {
+  font-family: 'VT323', var(--win-font-mono);
+  font-size: 26px;
+  background-color: #000000;
+  color: #ff0000;
+  width: 50px;
+  text-align: right;
+  padding: 0 4px;
+  border: 1px solid var(--win-dark-shadow);
+}
+
+.minesweeper-smiley {
+  width: 26px;
+  height: 26px;
+  font-size: 16px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.minesweeper-grid {
+  display: grid;
+  border-left: 3px solid var(--win-dark-shadow);
+  border-top: 3px solid var(--win-dark-shadow);
+  border-right: 3px solid var(--win-white);
+  border-bottom: 3px solid var(--win-white);
+  background-color: var(--win-dark-shadow);
+}
+
+.minesweeper-cell {
+  width: 20px;
+  height: 20px;
+  background-color: var(--win-grey);
+  border-left: 2px solid var(--win-white);
+  border-top: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-dark-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.minesweeper-cell:active:not(.revealed) {
+  border: 1px solid var(--win-dark-shadow);
+  background-color: var(--win-grey);
+}
+
+.minesweeper-cell.revealed {
+  border: 1px solid #7c7c7c;
+  background-color: #b8b8b8;
+}
+
+.minesweeper-cell.mine {
+  background-color: #ff3333;
+}
+
+/* Number colors for Minesweeper values */
+.minesweeper-cell.num-1 { color: #0000ff; }
+.minesweeper-cell.num-2 { color: #008000; }
+.minesweeper-cell.num-3 { color: #ff0000; }
+.minesweeper-cell.num-4 { color: #000080; }
+.minesweeper-cell.num-5 { color: #800000; }
+.minesweeper-cell.num-6 { color: #008080; }
+.minesweeper-cell.num-7 { color: #000000; }
+.minesweeper-cell.num-8 { color: #808080; }
+
+/* 4. Winamp Clone Media Player */
+.winamp-container {
+  background-color: #121216;
+  color: #00ff00;
+  font-family: var(--win-font-mono);
+  padding: 8px;
+  border-radius: 4px;
+  border: 2px solid #34343a;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+  font-size: 11px;
+}
+
+.winamp-display {
+  display: flex;
+  justify-content: space-between;
+  background-color: #000000;
+  border: 1px solid #3a3a40;
+  padding: 6px;
+  margin-bottom: 8px;
+  border-radius: 2px;
+}
+
+.winamp-track-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.winamp-title {
+  color: #00ff00;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.winamp-time {
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  color: #00ff00;
+  letter-spacing: 1px;
+}
+
+.winamp-controls {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.winamp-ctrl-btn {
+  background: #34343a;
+  color: #ffffff;
+  border: 1px solid #5a5a60;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.winamp-ctrl-btn:active {
+  background: #1c1c20;
+}
+
+.winamp-volume-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.winamp-volume-slider {
+  flex-grow: 1;
+  height: 6px;
+  background-color: #222;
+  outline: none;
+  border: 1px solid #444;
+}
+
+/* 5. Clippy Mascot */
+.clippy {
+  position: absolute;
+  bottom: 60px;
+  right: 20px;
+  width: 140px;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.clippy-bubble {
+  background-color: #ffffe1;
+  border: 1px solid #000000;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 11px;
+  line-height: 14px;
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+  margin-bottom: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clippy-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  right: 35px;
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: #ffffe1 transparent;
+  display: block;
+  width: 0;
+}
+
+.clippy-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  right: 35px;
+  border-width: 7px 7px 0;
+  border-style: solid;
+  border-color: #000000 transparent;
+  display: block;
+  width: 0;
+  z-index: -1;
+}
+
+.clippy-bubble p {
+  margin: 0;
+  color: #000;
+}
+
+.clippy-bubble button {
+  align-self: flex-end;
+  padding: 1px 6px;
+  font-size: 10px;
+}
+
+.clippy-body {
+  width: 50px;
+  height: 80px;
+  position: relative;
+}
+
+.clippy-wire {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.15));
+}
+
+.clippy-eyes {
+  position: absolute;
+  top: 18px;
+  left: 10px;
+  display: flex;
+  gap: 4px;
+}
+
+.clippy-eye {
+  width: 8px;
+  height: 10px;
+  background-color: #ffffff;
+  border: 1.2px solid #000000;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pupil {
+  width: 3.5px;
+  height: 3.5px;
+  background-color: #000000;
+  border-radius: 50%;
+}

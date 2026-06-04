@@ -1,0 +1,17 @@
+{
+  "name": "win95-portfolio",
+  "version": "1.0.0",
+  "description": "Windows 95 Retro Desktop CSE Portfolio Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y http-server ./",
+    "dev": "npx -y http-server ./"
+  },
+  "keywords": [
+    "portfolio",
+    "windows95",
+    "retro-ui"
+  ],
+  "author": "CSE Student",
+  "license": "MIT"
+}

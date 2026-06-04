@@ -1,0 +1,309 @@
+/* Windows 95 Visual Toolkit (3D Borders, Windows, Buttons, Inputs) */
+
+/* 3D Outset Borders (raised elements like windows, keys) */
+.border-outset {
+  border-left: 2px solid var(--win-white);
+  border-top: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-dark-shadow);
+  box-shadow: inset 1px 1px 0 var(--win-light-shadow), 1px 1px 0 var(--win-black);
+  background-color: var(--win-grey);
+}
+
+/* 3D Inset Borders (sunken elements like textareas, boxes, dropdowns) */
+.border-inset {
+  border-left: 2px solid var(--win-dark-shadow);
+  border-top: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-black), 1px 1px 0 var(--win-light-shadow);
+  background-color: var(--win-white);
+}
+
+/* Standard Win95 Buttons */
+.win95-btn {
+  background-color: var(--win-grey);
+  border-left: 2px solid var(--win-white);
+  border-top: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-dark-shadow);
+  box-shadow: inset 1px 1px 0 var(--win-light-shadow), 1px 1px 0 var(--win-black);
+  padding: 4px 12px;
+  font-family: var(--win-font);
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.win95-btn:active, .win95-btn.pressed {
+  border-left: 2px solid var(--win-dark-shadow);
+  border-top: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-black);
+  padding-left: 13px;
+  padding-top: 5px;
+  padding-right: 11px;
+  padding-bottom: 3px;
+}
+
+.win95-btn:focus-visible {
+  outline: 1px dotted var(--win-black);
+  outline-offset: -4px;
+}
+
+.win95-btn.default-btn {
+  font-weight: bold;
+  border-left-width: 2px;
+  border-top-width: 2px;
+  outline: 1px solid var(--win-black);
+  outline-offset: -2px;
+}
+
+/* Standard Inputs & Textareas */
+.win95-input, .win95-textarea, .win95-select {
+  border-left: 2px solid var(--win-dark-shadow);
+  border-top: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-black);
+  background-color: var(--win-white);
+  color: var(--win-black);
+  padding: 4px 6px;
+  font-family: var(--win-font);
+  font-size: 13px;
+  outline: none;
+}
+
+.win95-input:focus, .win95-textarea:focus, .win95-select:focus {
+  background-color: #ffffdd; /* Subtle focus indicator */
+}
+
+/* Windows 95 Window Frame Container Layout (Styled by 98.css) */
+.win95-window {
+  position: absolute;
+  min-width: 280px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.win95-window.active {
+  z-index: 50; /* Bring to front */
+}
+
+/* Scrollbars Override */
+.window-body::-webkit-scrollbar,
+.win95-textarea::-webkit-scrollbar,
+.custom-scrollbar::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.window-body::-webkit-scrollbar-track,
+.win95-textarea::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--win-light-shadow);
+  background-image: radial-gradient(var(--win-dark-shadow) 25%, transparent 25%),
+                    radial-gradient(var(--win-dark-shadow) 25%, transparent 25%);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+.window-body::-webkit-scrollbar-thumb,
+.win95-textarea::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--win-grey);
+  border-left: 1px solid var(--win-white);
+  border-top: 1px solid var(--win-white);
+  border-right: 1px solid var(--win-dark-shadow);
+  border-bottom: 1px solid var(--win-dark-shadow);
+  box-shadow: 1px 1px 0 var(--win-black), inset 1px 1px 0 var(--win-light-shadow);
+}
+
+.window-body::-webkit-scrollbar-thumb:active,
+.win95-textarea::-webkit-scrollbar-thumb:active,
+.custom-scrollbar::-webkit-scrollbar-thumb:active {
+  border-left: 1px solid var(--win-dark-shadow);
+  border-top: 1px solid var(--win-dark-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-black);
+}
+
+/* Menu Bar at the top of windows (File, Edit, View, Help) */
+.window-menu-bar {
+  display: flex;
+  gap: 2px;
+  background-color: var(--win-grey);
+  border-bottom: 1px solid var(--win-dark-shadow);
+  padding: 2px 6px;
+}
+
+.window-menu-item {
+  padding: 2px 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.window-menu-item::first-letter {
+  text-decoration: underline; /* Retro shortcut cues */
+}
+
+.window-menu-item:hover {
+  background-color: var(--win-blue-dark);
+  color: var(--win-white);
+}
+
+/* Dialog Box */
+.win95-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  background-color: var(--win-grey);
+  border-left: 2px solid var(--win-white);
+  border-top: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-dark-shadow);
+  box-shadow: inset 1px 1px 0 var(--win-light-shadow), 1px 1px 0 var(--win-black);
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-header {
+  background: var(--win-blue-dark);
+  background: linear-gradient(90deg, var(--win-blue-dark) 0%, var(--win-blue-light) 100%);
+  color: var(--win-white);
+  height: 22px;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dialog-close-btn {
+  border: none;
+  background: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dialog-body {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.dialog-message {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.warning-icon {
+  font-size: 32px;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* General Layouts inside folders */
+.retro-content-box {
+  background: var(--win-white);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-top: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-black);
+  padding: 15px;
+  overflow: auto;
+  flex-grow: 1;
+  min-height: 120px;
+}
+
+/* File explorer layout */
+.explorer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+  gap: 10px;
+  padding: 10px;
+}
+
+.explorer-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.explorer-item:hover {
+  background-color: var(--win-blue-dark);
+  color: var(--win-white);
+}
+
+.explorer-item-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.explorer-item-label {
+  font-size: 11px;
+  word-break: break-all;
+}
+
+/* Retro Progress Bars */
+.progress-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  width: 90px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.progress-track {
+  flex-grow: 1;
+  height: 18px;
+  border-left: 1px solid var(--win-dark-shadow);
+  border-top: 1px solid var(--win-dark-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  background-color: var(--win-white);
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 1px;
+}
+
+.progress-chunk {
+  width: 8px;
+  height: 100%;
+  background-color: var(--win-blue-dark);
+}
+
+.progress-percentage {
+  font-size: 11px;
+  width: 30px;
+  text-align: right;
+}
